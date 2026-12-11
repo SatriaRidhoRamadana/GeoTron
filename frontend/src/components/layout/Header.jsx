@@ -10,7 +10,13 @@
 import ConnectionBadge from './ConnectionBadge.jsx'
 import LastUpdated from './LastUpdated.jsx'
 
-export default function Header({ title, subtitle, lastUpdated, onOpenSidebar }) {
+export default function Header({
+  title,
+  subtitle,
+  lastUpdated,
+  lastUpdatedLabel,
+  onOpenSidebar,
+}) {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-800 bg-surface/90 px-4 py-3 backdrop-blur md:px-6">
       <div className="flex items-center gap-3">
@@ -48,7 +54,7 @@ export default function Header({ title, subtitle, lastUpdated, onOpenSidebar }) 
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <LastUpdated value={lastUpdated} />
+          <LastUpdated value={lastUpdated} label={lastUpdatedLabel} />
           <ConnectionBadge />
         </div>
       </div>

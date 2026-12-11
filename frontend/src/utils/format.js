@@ -2,6 +2,21 @@
  * Util format tampilan. Semua bersifat presentasi, tidak mengubah makna data.
  */
 
+/** Menghapus tag HTML dari teks laporan resmi untuk dirender sebagai teks polos. */
+export function stripHtml(html) {
+  if (typeof html !== 'string') return null
+  const text = html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&deg;/g, '°')
+    .replace(/&ndash;/g, '–')
+    .replace(/&mdash;/g, '—')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return text.length > 0 ? text : null
+}
+
 export function formatDateTime(value) {
   if (!value) return '-'
   const date = new Date(value)

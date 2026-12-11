@@ -1,17 +1,63 @@
 /**
  * Jembatan UI ke modul Spatial Context Report (Orang 5).
  *
- * KONTRAK BELUM FINAL (menunggu Orang 5):
- * - GET {BASE}/events/{id}/spatial-report -> ringkasan konteks lokasi.
+ * Berbasis koleksi MAGMA Open API v2 (lihat file Postman di root repo),
+ * kandidat sumber data konteks lokasi:
+ * - GET /api/public/geohazard/my-location?lat&lng  (TANPA token upstream)
+ *   -> provinsi, kab/kota, zona KRB gunung api, gerakan tanah, gempa,
+ *      tsunami pada satu titik koordinat.
+ * - GET /api/v2/area/provinces | .../cities | .../districts
+ *   -> wilayah administratif berjenjang.
  *
- * Frontend hanya menampilkan hasil apa adanya; tidak melakukan
- * analisis atau interpretasi tambahan sendiri.
+ * KONTRAK BACKEND INTERNAL (proposal, menunggu Orang 1/Orang 5):
+ * - GET {BASE}/spatial/my-location?lat&lng -> proxy my-location MAGMA.
+ * - GET {BASE}/spatial/provinces
+ * - GET {BASE}/spatial/provinces/{provinceId}/cities
+ * - GET {BASE}/spatial/cities/{cityId}/districts
+ * - GET {BASE}/events/{id}/spatial-report -> ringkasan laporan lokasi
+ *   kejadian yang digabungkan dari sumber resmi di atas.
+ *
+ * Frontend hanya menampilkan hasil apa adanya (laporan deskriptif);
+ * tidak menambah analisis atau interpretasi sendiri.
  */
 
 import { getJson } from './apiClient.js'
+
+export function fetchLocationContext(latitude, longitude, { signal } = {}) {
+  return getJson('/spatial/my-location', {
+    params: { lat: latitude, lng: longitude },
+    signal,
+  })
+}
+
+export function fetchProvinces({ signal } = {}) {
+  return getJson('/spatial/provinces', { signal })
+}
+
+export function fetchCities(provinceId, { signal } = {}) {
+  return getJson(`/spatial/provinces/${encodeURIComponent(provinceId)}/cities`, {
+    signal,
+  })
+}
+
+export function fetchDistricts(cityId, { signal } = {}) {
+  return getJson(`/spatial/cities/${encodeURIComponent(cityId)}/districts`, {
+    signal,
+  })
+}
 
 export function fetchSpatialReport(eventId, { signal } = {}) {
   return getJson(`/events/${encodeURIComponent(eventId)}/spatial-report`, {
     signal,
   })
+}
+
+/**
+ * Membuka bungkus respons my-location: {data:{...}} (bentuk MAGMA) atau
+ * objek polos. Zona yang null dibiarkan null — UI menampilkannya sebagai
+ * 'di luar zona terpetakan', sesuai makna respons resminya.
+ */
+export function unwrapLocationContext(response) {
+  const data = response?.data ?? response
+  return data && typeof data === 'object' ? data : null
 }
