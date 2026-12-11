@@ -1,0 +1,36 @@
+/**
+ * Util format tampilan. Semua bersifat presentasi, tidak mengubah makna data.
+ */
+
+export function formatDateTime(value) {
+  if (!value) return '-'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return String(value)
+  return date.toLocaleString('id-ID', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  })
+}
+
+export function formatCoordinate(latitude, longitude) {
+  if (latitude === null || latitude === undefined) return '-'
+  if (longitude === null || longitude === undefined) return '-'
+  const lat = Number(latitude)
+  const lng = Number(longitude)
+  if (Number.isNaN(lat) || Number.isNaN(lng)) return '-'
+  return `${lat.toFixed(5)}, ${lng.toFixed(5)}`
+}
+
+/** Waktu relatif sederhana untuk penanda 'diperbarui x menit lalu'. */
+export function formatRelativeTime(value) {
+  if (!value) return null
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return null
+  const diffMs = Date.now() - date.getTime()
+  const minutes = Math.round(diffMs / 60000)
+  if (minutes < 1) return 'baru saja'
+  if (minutes < 60) return `${minutes} menit lalu`
+  const hours = Math.round(minutes / 60)
+  if (hours < 24) return `${hours} jam lalu`
+  return `${Math.round(hours / 24)} hari lalu`
+}

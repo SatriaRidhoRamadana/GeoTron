@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design system GeoTron (frontend).
+ * Token warna dan radius didefinisikan di tailwind.config.js.
+ * File ini hanya berisi base style global dan beberapa utility kustom.
+ */
+
+@layer base {
+  html {
+    @apply bg-surface text-slate-100 antialiased;
+  }
+
+  body {
+    @apply font-sans text-sm;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+}
+
+@layer components {
+  /* Permukaan dasar untuk card dan panel. */
+  .panel {
+    @apply rounded-card border border-slate-800 bg-surface-raised;
+  }
+}
