@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.local
+backend/.env
+backend/node_modules/
+backend/data/
+backend/*.sqlite
+backend/*.sqlite-*
+MAGMA - OPEN API v2 (Public).postman_collection.json
